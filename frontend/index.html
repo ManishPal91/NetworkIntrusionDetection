@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentryML // AI Network Intrusion Detection System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- Background grid/glow effects -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-grid"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class="fa-solid fa-shield-halved logo-icon"></i>
+                <div class="logo-text">
+                    <span class="logo-title">SENTRY<span class="logo-highlight">ML</span></span>
+                    <span class="logo-subtitle">Network IDS Console</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-tab="dashboard">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="analytics">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Traffic Analytics</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="alerts">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>Threat Logs</span>
+                    <span class="alert-count-badge" id="sidebar-alert-badge" style="display: none;">0</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="models">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>Model Engine</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="pulse-dot green"></span>
+                    <span class="status-label">Engine Online</span>
+                </div>
+                <div class="uptime-text">Uptime: <span id="uptime-val">00:00:00</span></div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1 id="page-title">Security Overview</h1>
+                    <p class="header-desc" id="page-desc">Real-time threat monitoring and machine learning classification metrics.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="model-badge">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span>Active Model: <strong id="header-active-model">Random Forest</strong></span>
+                    </div>
+                    <div class="threat-level-indicator level-low" id="header-threat-level">
+                        <i class="fa-solid fa-shield-check"></i>
+                        <span>Threat Level: <strong id="threat-level-txt">SECURE</strong></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stats Bar -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper blue">
+                        <i class="fa-solid fa-network-wired"></i>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-label">Total Flows Scanned</span>
+                        <h2 class="stat-value" id="stat-scanned">0</h2>
+                    </div>
+                    <div class="stat-trend neutral">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                        <span>Live Telemetry</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-label">Normal Traffic Flows</span>
+                        <h2 class="stat-value" id="stat-normal">0</h2>
+                    </div>
+                    <div class="stat-trend positive" id="stat-normal-percent">
+                        <span>0%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper red">
+                        <i class="fa-solid fa-skull-crossbones"></i>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-label">Threats Prevented</span>
+                        <h2 class="stat-value" id="stat-attacks">0</h2>
+                    </div>
+                    <div class="stat-trend negative" id="stat-attack-percent">
+                        <span>0%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper purple">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-label">Average Confidence</span>
+                        <h2 class="stat-value" id="stat-avg-conf">0.0%</h2>
+                    </div>
+                    <div class="stat-trend positive">
+                        <span>Optimized</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB CONTENT: Dashboard -->
+            <div id="tab-dashboard" class="tab-content active">
+                <div class="dashboard-grid">
+                    <!-- Live Stream -->
+                    <div class="card live-stream-card">
+                        <div class="card-header">
+                            <div class="card-title-group">
+                                <i class="fa-solid fa-wave-square header-icon"></i>
+                                <h3>Live Network Stream</h3>
+                            </div>
+                            <div class="card-actions">
+                                <span class="stream-pulse"></span>
+                                <span class="stream-label">Monitoring Packets...</span>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table class="packet-table">
+                                <thead>
+                                    <tr>
+                                        <th>Timestamp</th>
+                                        <th>Protocol</th>
+                                        <th>Source IP</th>
+                                        <th>Destination IP</th>
+                                        <th>Port/Service</th>
+                                        <th>Classification</th>
+                                        <th>Confidence</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="packet-stream-body">
+                                    <tr class="placeholder-row">
+                                        <td colspan="7">Awaiting live connections...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Simulator Controls -->
+                    <div class="card control-card">
+                        <div class="card-header">
+                            <div class="card-title-group">
+                                <i class="fa-solid fa-gamepad header-icon"></i>
+                                <h3>Threat Injection Tool</h3>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="section-desc">Simulate realistic attacks on your network infrastructure to test classification accuracy and system response. Clicking triggers immediate backend flow generation.</p>
+                            
+                            <!-- Background Noise simulation controls -->
+                            <div class="simulator-mode-card" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); padding: 1rem; border-radius: 12px; margin-bottom: 1.25rem;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                    <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem;">
+                                        <i class="fa-solid fa-tower-broadcast" style="color: var(--accent-blue);"></i> Background Noise Engine
+                                    </span>
+                                    <span class="badge" id="bg-simulation-status" style="background: rgba(100, 116, 139, 0.15); color: var(--text-secondary); border: 1px solid rgba(100, 116, 139, 0.25);">OFF</span>
+                                </div>
+                                <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.75rem; line-height: 1.4;">
+                                    Generates sparse automated threat signatures dynamically alongside normal traffic (0.5% rate) for continuous scanning exercises.
+                                </p>
+                                <button class="btn btn-secondary btn-sm" id="btn-toggle-bg-simulation" style="font-size: 0.75rem; padding: 0.4rem 0.8rem; width: 100%; border-radius: 8px;">
+                                    <i class="fa-solid fa-play"></i> Enable Background Noise
+                                </button>
+                            </div>
+
+                            <div class="control-buttons">
+                                <button class="btn btn-danger attack-trigger-btn" data-attack="DDoS">
+                                    <i class="fa-solid fa-burst"></i> Inject DDoS Attack
+                                </button>
+                                <button class="btn btn-warning attack-trigger-btn" data-attack="Port Scan">
+                                    <i class="fa-solid fa-radar"></i> Inject Port Scan
+                                </button>
+                                <button class="btn btn-purple attack-trigger-btn" data-attack="Brute Force">
+                                    <i class="fa-solid fa-unlock-keyhole"></i> Inject Brute Force
+                                </button>
+                            </div>
+                            <div class="recent-events-log">
+                                <h4>Simulation Logs</h4>
+                                <div class="log-box" id="simulation-logs">
+                                    <div class="log-entry system"><span class="log-time">[System]</span> Simulator initialized. Real-time traffic generation active.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTENT: Analytics -->
+            <div id="tab-analytics" class="tab-content">
+                <div class="analytics-grid">
+                    <!-- Chart 1: Attack Distribution -->
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <div class="card-title-group">
+                                <i class="fa-solid fa-chart-pie header-icon"></i>
+                                <h3>Threat Vector Distribution</h3>
+                            </div>
+                        </div>
+                        <div class="card-body chart-wrapper">
+                            <canvas id="attackTypeChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Protocol Breakdown -->
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <div class="card-title-group">
+                                <i class="fa-solid fa-chart-bar header-icon"></i>
+                                <h3>Threats by Protocol Type</h3>
+                            </div>
+                        </div>
+                        <div class="card-body chart-wrapper">
+                            <canvas id="protocolChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 3: Volume Trend -->
+                    <div class="card chart-card full-width">
+                        <div class="card-header">
+                            <div class="card-title-group">
+                                <i class="fa-solid fa-chart-area header-icon"></i>
+                                <h3>Recent Security Events Log</h3>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="analytics-summary-table">
+                                <table class="recent-alerts-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Timestamp</th>
+                                            <th>Attack Vector</th>
+                                            <th>Protocol</th>
+                                            <th>Severity</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="analytics-alerts-body">
+                                        <tr class="placeholder-row">
+                                            <td colspan="4">No security threats captured yet.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTENT: Threat Logs (Alerts) -->
+            <div id="tab-alerts" class="tab-content">
+                <div class="card alerts-panel-card">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <i class="fa-solid fa-bell-exclamation header-icon"></i>
+                            <h3>Active System Threats & Alerts</h3>
+                        </div>
+                        <div class="card-actions" style="display: flex; gap: 0.5rem;">
+                            <button class="btn btn-secondary" id="dismiss-all-btn" style="padding: 0.5rem 1rem; font-size: 0.8rem;">
+                                <i class="fa-solid fa-check-double"></i> Dismiss All Alerts
+                            </button>
+                            <button class="btn btn-danger" id="clear-all-btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: rgba(244, 63, 94, 0.15); color: var(--accent-red); border: 1px solid rgba(244, 63, 94, 0.3);">
+                                <i class="fa-solid fa-trash-can"></i> Clear Threat Logs
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-filters">
+                        <div class="filter-group">
+                            <label for="filter-severity">Severity:</label>
+                            <select id="filter-severity" class="form-control">
+                                <option value="all">All Severities</option>
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-attack">Attack Vector:</label>
+                            <select id="filter-attack" class="form-control">
+                                <option value="all">All Vectors</option>
+                                <option value="DDoS">DDoS</option>
+                                <option value="Port Scan">Port Scan</option>
+                                <option value="Brute Force">Brute Force</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-container full-height">
+                        <table class="packet-table alert-log-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Timestamp</th>
+                                    <th>Source IP</th>
+                                    <th>Destination IP</th>
+                                    <th>Proto</th>
+                                    <th>Service</th>
+                                    <th>Threat Type</th>
+                                    <th>Conf.</th>
+                                    <th>Severity</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="alerts-table-body">
+                                <tr class="placeholder-row">
+                                    <td colspan="11">System secure. No threats detected in logs.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTENT: Models Configuration -->
+            <div id="tab-models" class="tab-content">
+                <!-- Models Comparison -->
+                <div class="models-grid">
+                    <!-- Random Forest Card -->
+                    <div class="card model-card" id="model-card-random_forest">
+                        <div class="card-status-indicator active" id="badge-rf">Active Engine</div>
+                        <div class="card-body">
+                            <div class="model-header-detail">
+                                <div class="model-icon purple"><i class="fa-solid fa-tree-deciduous"></i><i class="fa-solid fa-tree-deciduous"></i></div>
+                                <div>
+                                    <h3>Random Forest Classifier</h3>
+                                    <p class="model-meta">Ensemble bagging method</p>
+                                </div>
+                            </div>
+                            <div class="model-metrics-list">
+                                <div class="model-metric-row">
+                                    <span>Accuracy:</span>
+                                    <strong id="rf-val-accuracy">--</strong>
+                                </div>
+                                <div class="model-metric-row">
+                                    <span>F1-Score:</span>
+                                    <strong id="rf-val-f1">--</strong>
+                                </div>
+                                <div class="model-metric-row">
+                                    <span>Precision:</span>
+                                    <strong id="rf-val-precision">--</strong>
+                                </div>
+                                <div class="model-metric-row">
+                                    <span>Recall:</span>
+                                    <strong id="rf-val-recall">--</strong>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary select-model-btn" data-model="random_forest">Activate Model</button>
+                        </div>
+                    </div>
+
+                    <!-- Decision Tree Card -->
+                    <div class="card model-card" id="model-card-decision_tree">
+                        <div class="card-status-indicator" id="badge-dt">Inactive</div>
+                        <div class="card-body">
+                            <div class="model-header-detail">
+                                <div class="model-icon blue"><i class="fa-solid fa-diagram-project"></i></div>
+                                <div>
+                                    <h3>Decision Tree</h3>
+                                    <p class="model-meta">Single hierarchical classifier</p>
+                                </div>
+                            </div>
+                            <div class="model-metrics-list">
+                                <div class="model-metric-row">
+                                    <span>Accuracy:</span>
+                                    <strong id="dt-val-accuracy">--</strong>
+                                </div>
+                                <div class="model-metric-row">
+                                    <span>F1-Score:</span>
+                                    <strong id="dt-val-f1">--</strong>
+                                </div>
+                                <div class="model-metric-row">
+                                    <span>Precision:</span>
+                                    <strong id="dt-val-precision">--</strong>
+                                </div>
+                                <div class="model-metric-row">
+                                    <span>Recall:</span>
+                                    <strong id="dt-val-recall">--</strong>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary select-model-btn" data-model="decision_tree">Activate Model</button>
+                        </div>
+                    </div>
+
+                    <!-- SVM Card -->
+                    <div class="card model-card" id="model-card-svm">
+                        <div class="card-status-indicator" id="badge-svm">Inactive</div>
+                        <div class="card-body">
+                            <div class="model-header-detail">
+                                <div class="model-icon yellow"><i class="fa-solid fa-shapes"></i></div>
+                                <div>
+                                    <h3>Support Vector Machine</h3>
+                                    <p class="model-meta">RBF kernel classifier</p>
+                                </div>
+                            </div>
+                            <div class="model-metrics-list">
+                                <div class="model-metric-row">
+                                    <span>Accuracy:</span>
+                                    <strong id="svm-val-accuracy">--</strong>
+                                </div>
+                                <div class="model-metric-row">
+                                    <span>F1-Score:</span>
+                                    <strong id="svm-val-f1">--</strong>
+                                </div>
+                                <div class="model-metric-row">
+                                    <span>Precision:</span>
+                                    <strong id="svm-val-precision">--</strong>
+                                </div>
+                                <div class="model-metric-row">
+                                    <span>Recall:</span>
+                                    <strong id="svm-val-recall">--</strong>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary select-model-btn" data-model="svm">Activate Model</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Confusion Matrix Panel -->
+                <div class="card confusion-matrix-card">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <i class="fa-solid fa-border-all header-icon"></i>
+                            <h3>Confusion Matrix (<span id="cm-active-model-name">Random Forest</span>)</h3>
+                        </div>
+                    </div>
+                    <div class="card-body cm-flex-container">
+                        <div class="cm-table-wrapper">
+                            <table class="cm-table">
+                                <thead>
+                                    <tr>
+                                        <th class="diagonal-split">
+                                            <span class="actual-label">Actual</span>
+                                            <span class="pred-label">Pred</span>
+                                        </th>
+                                        <th>Normal</th>
+                                        <th>DDoS</th>
+                                        <th>Port Scan</th>
+                                        <th>Brute Force</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="confusion-matrix-body">
+                                    <tr>
+                                        <th>Normal</th>
+                                        <td id="cm-0-0" class="cm-cell score-high">0</td>
+                                        <td id="cm-0-1" class="cm-cell">0</td>
+                                        <td id="cm-0-2" class="cm-cell">0</td>
+                                        <td id="cm-0-3" class="cm-cell">0</td>
+                                    </tr>
+                                    <tr>
+                                        <th>DDoS</th>
+                                        <td id="cm-1-0" class="cm-cell">0</td>
+                                        <td id="cm-1-1" class="cm-cell score-high">0</td>
+                                        <td id="cm-1-2" class="cm-cell">0</td>
+                                        <td id="cm-1-3" class="cm-cell">0</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Port Scan</th>
+                                        <td id="cm-2-0" class="cm-cell">0</td>
+                                        <td id="cm-2-1" class="cm-cell">0</td>
+                                        <td id="cm-2-2" class="cm-cell score-high">0</td>
+                                        <td id="cm-2-3" class="cm-cell">0</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Brute Force</th>
+                                        <td id="cm-3-0" class="cm-cell">0</td>
+                                        <td id="cm-3-1" class="cm-cell">0</td>
+                                        <td id="cm-3-2" class="cm-cell">0</td>
+                                        <td id="cm-3-3" class="cm-cell score-high">0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="cm-explanation">
+                            <h4>How to read the matrix</h4>
+                            <p>The matrix visualizes model performance across classification targets. Diagonal elements represent true positives (correctly classified connections). Off-diagonal cells represent misclassifications. Cells are color-coded based on density.</p>
+                            <div class="cm-legend">
+                                <div class="legend-item"><span class="legend-box score-high"></span><span>Perfect Match</span></div>
+                                <div class="legend-item"><span class="legend-box score-med"></span><span>Minor Errors</span></div>
+                                <div class="legend-item"><span class="legend-box score-low"></span><span>No Errors</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Alert Modal / Notification -->
+    <div id="danger-alert-toast" class="toast">
+        <i class="fa-solid fa-circle-exclamation toast-icon"></i>
+        <div class="toast-body">
+            <span class="toast-title">ALERT DETECTED</span>
+            <span class="toast-message" id="toast-msg">DDoS traffic pattern identified on host.</span>
+        </div>
+        <button class="toast-close" onclick="document.getElementById('danger-alert-toast').classList.remove('show')">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

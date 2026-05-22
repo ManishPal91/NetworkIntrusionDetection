@@ -1,0 +1,233 @@
+{
+    "random_forest": {
+        "accuracy": 0.953,
+        "precision": 0.9566094771241831,
+        "recall": 0.953,
+        "f1_score": 0.95259275560074,
+        "classes": [
+            "Brute Force",
+            "DDoS",
+            "Normal",
+            "Port Scan"
+        ],
+        "confusion_matrix": [
+            [
+                198,
+                0,
+                26,
+                0
+            ],
+            [
+                0,
+                289,
+                35,
+                0
+            ],
+            [
+                0,
+                0,
+                1130,
+                0
+            ],
+            [
+                0,
+                0,
+                33,
+                289
+            ]
+        ],
+        "class_report": {
+            "Brute Force": {
+                "precision": 1.0,
+                "recall": 0.8839285714285714,
+                "f1-score": 0.9383886255924171,
+                "support": 224.0
+            },
+            "DDoS": {
+                "precision": 1.0,
+                "recall": 0.8919753086419753,
+                "f1-score": 0.9429037520391517,
+                "support": 324.0
+            },
+            "Normal": {
+                "precision": 0.923202614379085,
+                "recall": 1.0,
+                "f1-score": 0.9600679694137638,
+                "support": 1130.0
+            },
+            "Port Scan": {
+                "precision": 1.0,
+                "recall": 0.8975155279503105,
+                "f1-score": 0.9459901800327333,
+                "support": 322.0
+            },
+            "accuracy": 0.953,
+            "macro avg": {
+                "precision": 0.9808006535947713,
+                "recall": 0.9183548520052143,
+                "f1-score": 0.9468376317695165,
+                "support": 2000.0
+            },
+            "weighted avg": {
+                "precision": 0.9566094771241831,
+                "recall": 0.953,
+                "f1-score": 0.95259275560074,
+                "support": 2000.0
+            }
+        }
+    },
+    "decision_tree": {
+        "accuracy": 0.9445,
+        "precision": 0.9465073249552782,
+        "recall": 0.9445,
+        "f1_score": 0.9441136084512058,
+        "classes": [
+            "Brute Force",
+            "DDoS",
+            "Normal",
+            "Port Scan"
+        ],
+        "confusion_matrix": [
+            [
+                198,
+                0,
+                25,
+                1
+            ],
+            [
+                0,
+                289,
+                35,
+                0
+            ],
+            [
+                9,
+                3,
+                1113,
+                5
+            ],
+            [
+                0,
+                1,
+                32,
+                289
+            ]
+        ],
+        "class_report": {
+            "Brute Force": {
+                "precision": 0.9565217391304348,
+                "recall": 0.8839285714285714,
+                "f1-score": 0.9187935034802784,
+                "support": 224.0
+            },
+            "DDoS": {
+                "precision": 0.9863481228668942,
+                "recall": 0.8919753086419753,
+                "f1-score": 0.9367909238249594,
+                "support": 324.0
+            },
+            "Normal": {
+                "precision": 0.9236514522821577,
+                "recall": 0.9849557522123894,
+                "f1-score": 0.9533190578158458,
+                "support": 1130.0
+            },
+            "Port Scan": {
+                "precision": 0.9796610169491525,
+                "recall": 0.8975155279503105,
+                "f1-score": 0.9367909238249594,
+                "support": 322.0
+            },
+            "accuracy": 0.9445,
+            "macro avg": {
+                "precision": 0.9615455828071597,
+                "recall": 0.9145937900583117,
+                "f1-score": 0.9364236022365108,
+                "support": 2000.0
+            },
+            "weighted avg": {
+                "precision": 0.9465073249552782,
+                "recall": 0.9445,
+                "f1-score": 0.9441136084512058,
+                "support": 2000.0
+            }
+        }
+    },
+    "svm": {
+        "accuracy": 0.953,
+        "precision": 0.9566094771241831,
+        "recall": 0.953,
+        "f1_score": 0.95259275560074,
+        "classes": [
+            "Brute Force",
+            "DDoS",
+            "Normal",
+            "Port Scan"
+        ],
+        "confusion_matrix": [
+            [
+                198,
+                0,
+                26,
+                0
+            ],
+            [
+                0,
+                289,
+                35,
+                0
+            ],
+            [
+                0,
+                0,
+                1130,
+                0
+            ],
+            [
+                0,
+                0,
+                33,
+                289
+            ]
+        ],
+        "class_report": {
+            "Brute Force": {
+                "precision": 1.0,
+                "recall": 0.8839285714285714,
+                "f1-score": 0.9383886255924171,
+                "support": 224.0
+            },
+            "DDoS": {
+                "precision": 1.0,
+                "recall": 0.8919753086419753,
+                "f1-score": 0.9429037520391517,
+                "support": 324.0
+            },
+            "Normal": {
+                "precision": 0.923202614379085,
+                "recall": 1.0,
+                "f1-score": 0.9600679694137638,
+                "support": 1130.0
+            },
+            "Port Scan": {
+                "precision": 1.0,
+                "recall": 0.8975155279503105,
+                "f1-score": 0.9459901800327333,
+                "support": 322.0
+            },
+            "accuracy": 0.953,
+            "macro avg": {
+                "precision": 0.9808006535947713,
+                "recall": 0.9183548520052143,
+                "f1-score": 0.9468376317695165,
+                "support": 2000.0
+            },
+            "weighted avg": {
+                "precision": 0.9566094771241831,
+                "recall": 0.953,
+                "f1-score": 0.95259275560074,
+                "support": 2000.0
+            }
+        }
+    }
+}
